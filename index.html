@@ -3,96 +3,73 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Will Beller | Creative That Wins</title>
-  <meta name="description" content="Meta ads that make DTC brands money, not just noise. Creative Strategist and Creative Lead for ecommerce brands.">
+  <title>Will Beller | Creative and Growth Strategist</title>
+  <meta name="description" content="Creative and growth strategist for DTC brands on Meta. I find the angle, write the brief and fix the ad until it scales.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
   <style>
+    :root { --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+
     section { padding: 112px 0; }
     section + section { border-top: 1px solid var(--border); }
 
     .eyebrow {
-      font-size: 0.72rem;
+      font-family: var(--mono);
+      font-size: 0.74rem;
       text-transform: uppercase;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       color: var(--muted);
       margin-bottom: 20px;
     }
 
     .big {
-      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-size: clamp(2rem, 5vw, 3.2rem);
       font-weight: 700;
       letter-spacing: -0.035em;
       line-height: 1.08;
       max-width: 900px;
     }
 
+    .section-lede {
+      margin-top: 16px;
+      color: #b0b0b0;
+      font-size: 1.05rem;
+      max-width: 620px;
+    }
+
+    .mono { font-family: var(--mono); }
+
     /* ── Hero ── */
     .hero {
       position: relative;
       min-height: calc(100svh - 64px);
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      justify-content: center;
       overflow: hidden;
-      padding: 80px 0;
+      padding: 48px 0 56px;
     }
 
-    .hero-chart {
-      position: absolute;
-      inset: 12% 0 18% 0;
-      width: 100%;
-      height: 70%;
-      pointer-events: none;
-    }
-
-    .hero-chart .line {
-      fill: none;
-      stroke: var(--accent);
-      stroke-width: 3;
-      stroke-linejoin: round;
-      stroke-linecap: round;
-      vector-effect: non-scaling-stroke;
-      filter: drop-shadow(0 0 12px rgba(212,255,0,0.35));
-    }
-
-    .hero-chart .area { fill: url(#areaFill); }
-
-    .hero-content { position: relative; z-index: 1; }
-
-    /* Soft dark scrim so the chart line never fights the hero copy */
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background: radial-gradient(ellipse 60% 55% at 30% 55%, rgba(12,12,12,0.85) 0%, rgba(12,12,12,0.55) 45%, rgba(12,12,12,0) 75%);
-    }
-
-    .hero-sub, .hero-lede { text-shadow: 0 2px 16px rgba(12,12,12,0.9); }
+    .hero-content { position: relative; z-index: 2; }
 
     .hero h1 {
-      font-size: clamp(3.2rem, 11vw, 8.5rem);
+      font-size: clamp(2.6rem, 5.6vw, 4.6rem);
       font-weight: 800;
-      letter-spacing: -0.05em;
-      line-height: 0.92;
-      text-shadow: 0 4px 40px rgba(0,0,0,0.6);
-    }
+      letter-spacing: -0.045em;
+      line-height: 0.98;
+      max-width: 860px;
+          }
 
-    .hero h1 span { color: var(--accent); }
+    .hero h1 em { font-style: normal; color: var(--accent); }
 
     .hero-sub {
-      margin-top: 32px;
-      font-size: clamp(1.15rem, 2.4vw, 1.6rem);
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      max-width: 640px;
-    }
-
-    .hero-lede {
-      margin-top: 12px;
-      color: #b0b0b0;
-      font-size: 1rem;
-      max-width: 520px;
+      margin-top: 28px;
+      font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+      font-weight: 500;
+      color: #c8c8c8;
+      max-width: 600px;
     }
 
     .cta-row {
@@ -102,20 +79,130 @@
       margin-top: 36px;
     }
 
-    .trust {
-      margin-top: 56px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      color: var(--muted);
-      font-size: 0.9rem;
+    /* Chart: a full-width band under the hero copy, so the line and dots never sit behind text.
+       The SVG stretches to the box; dots are HTML so they stay round. */
+    .chart {
+      position: relative;
+      z-index: 1;
+      height: clamp(200px, 30vh, 300px);
+      margin-top: 32px;
     }
 
-    .trust strong { color: #d0d0d0; font-weight: 600; }
-    .trust .dot { color: #444; }
+    .chart svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
 
-    /* ── Numbers ── */
+    .chart .line {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 3;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
+      filter: drop-shadow(0 0 12px rgba(212,255,0,0.35));
+    }
+
+    .chart .area { fill: url(#areaFill); }
+
+    .chart-label {
+      position: absolute;
+      right: var(--gutter);
+      bottom: -28px;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .dot {
+      position: absolute;
+      z-index: 3;
+      width: 44px;
+      height: 44px;
+      margin: -22px 0 0 -22px;
+      border: 0;
+      background: none;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .dot.shown { opacity: 1; }
+
+    .dot::before {
+      content: "";
+      position: absolute;
+      inset: 13px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 3px solid var(--accent);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .dot::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1px solid rgba(212,255,0,0.45);
+      animation: pulse 2.4s ease-out infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.6); opacity: 1; }
+      100% { transform: scale(1.4); opacity: 0; }
+    }
+
+    .dot:hover::before,
+    .dot:focus-visible::before,
+    .dot.active::before { background: var(--accent); transform: scale(1.25); }
+
+    .dot:focus-visible { outline: none; }
+
+    .dot-tip {
+      position: absolute;
+      z-index: 4;
+      bottom: calc(100% + 4px);
+      right: 50%;
+      width: 240px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid #333;
+      border-radius: var(--radius);
+      text-align: left;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .dot:hover .dot-tip,
+    .dot:focus-visible .dot-tip { opacity: 1; transform: none; }
+
+    .dot-tip .tag {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .dot-tip strong {
+      display: block;
+      margin-top: 6px;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    /* ── Stat row ── */
     .stats {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -123,157 +210,212 @@
     }
 
     .stat-value {
-      font-size: clamp(2.4rem, 5vw, 3.6rem);
-      font-weight: 800;
-      letter-spacing: -0.04em;
+      font-family: var(--mono);
+      font-size: clamp(2rem, 4.2vw, 3rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
       color: var(--accent);
       line-height: 1;
-      font-variant-numeric: tabular-nums;
     }
 
     .stat-label {
       margin-top: 12px;
       color: #b0b0b0;
       font-size: 0.95rem;
-      max-width: 220px;
+      max-width: 230px;
     }
 
-    .stats-note {
-      margin-top: 48px;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    /* ── Pitch ── */
-    .pitch-body {
-      margin-top: 32px;
-      font-size: clamp(1.05rem, 2vw, 1.3rem);
-      color: #c0c0c0;
-      max-width: 720px;
-      line-height: 1.6;
-    }
-
-    .pitch-close {
-      margin-top: 28px;
-      font-size: clamp(1.3rem, 2.6vw, 1.8rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    /* ── Measure tiles ── */
-    .tiles {
-      margin-top: 48px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
-
-    .tile {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px 24px;
-    }
-
-    .tile svg {
-      width: 32px;
-      height: 32px;
-      stroke: var(--accent);
-      fill: none;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .tile h3 {
-      margin-top: 20px;
-      font-size: 1.1rem;
-      letter-spacing: -0.01em;
-    }
-
-    .tile p {
-      margin-top: 8px;
-      color: #a0a0a0;
-      font-size: 0.92rem;
-      line-height: 1.6;
-    }
-
-    /* ── Featured work ── */
-    .section-head {
+    .ladder {
+      margin-top: 56px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
       display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 24px;
+      align-items: center;
       flex-wrap: wrap;
+      gap: 10px 14px;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--muted);
     }
 
-    .work-grid {
+    .ladder strong { color: var(--text); font-weight: 500; }
+    .ladder .arrow { color: var(--accent); }
+
+    /* ── Case studies ── */
+    .case-grid {
       margin-top: 48px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 20px;
     }
 
-    .work-card {
-      display: block;
-      text-decoration: none;
+    .case-card {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding: 28px 26px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      overflow: hidden;
-      transition: border-color 0.2s, transform 0.2s;
+      text-decoration: none;
+      scroll-margin-top: 120px;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
     }
 
-    .work-card:hover { border-color: #3a3a3a; transform: translateY(-3px); }
-
-    .work-thumb {
-      aspect-ratio: 4/5;
-      background: #000;
-      overflow: hidden;
+    .case-card:hover,
+    .case-card.active {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 0 0 1px var(--accent);
     }
 
-    .work-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    .case-num {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--accent);
     }
 
-    .work-body { padding: 22px 22px 24px; }
-
-    .work-body h3 { font-size: 1.2rem; letter-spacing: -0.015em; }
-
-    .work-body p {
-      margin-top: 8px;
-      color: #a0a0a0;
-      font-size: 0.92rem;
-    }
-
-    .work-result {
-      margin-top: 16px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      font-weight: 600;
+    .case-name {
       font-size: 0.95rem;
+      color: var(--muted);
+      font-weight: 500;
     }
 
-    /* ── Testimonial ── */
-    .quote {
-      font-size: clamp(1.6rem, 4vw, 2.8rem);
+    .case-card h3 {
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .case-tags {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #c0c0c0;
+      border: 1px solid #333;
+      border-radius: 100px;
+      padding: 4px 10px;
+    }
+
+    .case-more {
+      font-size: 0.9rem;
       font-weight: 600;
-      letter-spacing: -0.025em;
-      line-height: 1.2;
-      max-width: 960px;
+      color: var(--text);
     }
 
-    .quote::before { content: "\201C"; color: var(--accent); }
-    .quote::after { content: "\201D"; color: var(--accent); }
+    .case-card:hover .case-more { color: var(--accent); }
 
-    .quote-by { margin-top: 28px; color: var(--muted); }
-    .quote-by strong { color: var(--text); font-weight: 600; }
+    /* ── Ad cards ── */
+    .ad-grid {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
 
-    /* ── Split CTA ── */
+    .ad-card {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 20px;
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .phone {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      border: 2px solid #2e2e2e;
+      border-radius: 18px;
+      background: #050505;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .phone::before {
+      content: "";
+      position: absolute;
+      top: 7px;
+      left: 50%;
+      width: 34%;
+      height: 5px;
+      margin-left: -17%;
+      border-radius: 4px;
+      background: #1e1e1e;
+    }
+
+    .phone-ph {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: #555;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .phone-ph svg {
+      display: block;
+      margin: 0 auto 8px;
+      width: 28px;
+      height: 28px;
+      fill: #3a3a3a;
+    }
+
+    .kpi h3 {
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+    }
+
+    .kpi dl {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 7px 12px;
+      font-size: 0.8rem;
+    }
+
+    .kpi dt {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-top: 2px;
+    }
+
+    .kpi dd { font-family: var(--mono); color: var(--text); }
+    .kpi dd.big-num { color: var(--accent); font-weight: 600; }
+
+    .why {
+      grid-column: 1 / -1;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: #b0b0b0;
+    }
+
+    .why strong { color: var(--text); font-weight: 600; }
+
+    .numbers-note {
+      margin-top: 32px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      max-width: 640px;
+    }
+
+    /* ── Work with me ── */
     .split {
+      margin-top: 48px;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 20px;
@@ -282,11 +424,11 @@
     .split-card {
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 44px 36px;
+      padding: 40px 34px;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 28px;
+      gap: 16px;
       background: var(--surface);
     }
 
@@ -296,35 +438,65 @@
       border-color: var(--accent);
     }
 
-    .split-card h2 {
-      font-size: clamp(1.5rem, 3vw, 2.1rem);
+    .split-card .eyebrow { margin-bottom: 0; }
+    .split-card.accent .eyebrow { color: rgba(12,12,12,0.6); }
+
+    .split-card h3 {
+      font-size: clamp(1.45rem, 2.8vw, 1.95rem);
       letter-spacing: -0.03em;
       line-height: 1.15;
     }
+
+    .split-card p { color: #b0b0b0; max-width: 420px; }
+    .split-card.accent p { color: rgba(12,12,12,0.75); }
+
+    .split-card .btn { margin-top: 12px; }
 
     .split-card.accent .btn {
       background: var(--accent-ink);
       color: var(--accent);
     }
 
+    .contact-line {
+      margin-top: 40px;
+      display: flex;
+      align-items: center;
+      gap: 12px 24px;
+      flex-wrap: wrap;
+      font-size: 1rem;
+    }
+
+    .contact-line a { text-decoration: none; font-weight: 600; }
+    .contact-line a:hover { color: var(--accent); }
+    .contact-line .sep { color: #444; }
+
     /* ── Responsive ── */
+    @media (max-width: 1100px) {
+      .ad-grid { grid-template-columns: 1fr; max-width: 620px; }
+      .ad-card { grid-template-columns: 170px 1fr; }
+    }
+
     @media (max-width: 960px) {
-      .stats, .tiles { grid-template-columns: repeat(2, 1fr); }
-      .stats { row-gap: 44px; }
-      .work-grid { grid-template-columns: 1fr; max-width: 480px; }
+      .stats { grid-template-columns: repeat(2, 1fr); row-gap: 44px; }
+      .case-grid { grid-template-columns: 1fr; max-width: 620px; }
+    }
+
+    @media (max-width: 800px) {
+      .hero { min-height: 0; padding: 56px 0 72px; }
+      .chart { height: 220px; margin: 44px var(--gutter) 0; }
+      .chart-label { right: 0; }
+      .dot-tip { display: none; }
     }
 
     @media (max-width: 700px) {
       section { padding: 72px 0; }
-      .hero { min-height: calc(100svh - 96px); padding: 56px 0; }
-      .hero-chart { inset: 30% 0 auto 0; height: 50%; }
-      .trust { margin-top: 40px; font-size: 0.85rem; }
       .split { grid-template-columns: 1fr; }
       .split-card { padding: 32px 24px; }
     }
 
-    @media (max-width: 420px) {
-      .tiles { grid-template-columns: 1fr; }
+    @media (max-width: 480px) {
+      .ad-card { grid-template-columns: 1fr; }
+      .phone { width: 62%; margin: 0 auto; }
       .cta-row .btn { flex: 1 1 100%; }
     }
   </style>
@@ -336,8 +508,8 @@
     <a class="site-logo" href="index.html">Will Beller</a>
     <ul class="site-links">
       <li><a href="index.html" aria-current="page">Home</a></li>
-      <li><a href="for-founders.html">For Founders</a></li>
-      <li><a href="work.html">My Work</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#work-with-me">Work with me</a></li>
     </ul>
     <!-- TODO: booking link -->
     <a class="btn btn-primary btn-sm" href="#">Book a call</a>
@@ -348,169 +520,190 @@
 
   <!-- 1. Hero -->
   <section class="hero">
-    <svg class="hero-chart" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#d4ff00" stop-opacity="0.22"/>
-          <stop offset="100%" stop-color="#d4ff00" stop-opacity="0"/>
-        </linearGradient>
-        <clipPath id="reveal">
-          <rect id="revealRect" x="0" y="0" width="0" height="600"/>
-        </clipPath>
-      </defs>
-      <g clip-path="url(#reveal)">
-        <path class="area" d="M0,470 L60,455 L110,482 L160,458 L210,476 L260,448 L310,472 L360,444 L410,466 L460,440 L520,428 L580,404 L640,378 L700,332 L760,302 L820,242 L880,210 L940,152 L1000,120 L1060,82 L1120,58 L1200,30 L1200,600 L0,600 Z"/>
-        <path class="line" d="M0,470 L60,455 L110,482 L160,458 L210,476 L260,448 L310,472 L360,444 L410,466 L460,440 L520,428 L580,404 L640,378 L700,332 L760,302 L820,242 L880,210 L940,152 L1000,120 L1060,82 L1120,58 L1200,30"/>
-      </g>
-    </svg>
-
     <div class="wrap hero-content">
-      <h1>Creative<br>That Wins<span>.</span></h1>
-      <p class="hero-sub">Meta ads that make DTC brands money, not just noise.</p>
-      <p class="hero-lede">Creative Strategist and Creative Lead for ecommerce brands that want winners at scale.</p>
+      <p class="eyebrow">Creative and growth strategist &middot; Meta &middot; DTC</p>
+      <h1>I find the angle, write the brief and fix the ad <em>until it scales.</em></h1>
+      <p class="hero-sub">Creative strategy, launches, offers and funnels for DTC brands.</p>
       <div class="cta-row">
-        <!-- TODO: booking link -->
-        <a class="btn btn-primary" href="#">Book a call</a>
-        <a class="btn btn-ghost" href="for-founders.html">For Founders &rarr;</a>
+        <a class="btn btn-primary" href="#work">See the work</a>
+        <a class="btn btn-ghost" href="#work-with-me">Work with me &rarr;</a>
       </div>
-      <div class="trust">
-        <strong>PetLab Co.</strong><span class="dot">&middot;</span>
-        <strong>KatKin</strong><span class="dot">&middot;</span>
-        <strong>Pelsbarn</strong>
-        <span><span class="dot">&middot;</span>&nbsp; <span class="ph">[other permitted logos]</span></span>
-      </div>
+    </div>
+
+    <!--
+      Indexed growth line: shape only, no axis values, so no client's revenue is shown.
+      Each dot opens one case study. Dot positions are in viewBox units (1200 x 600)
+      and must sit on a point of the path.
+    -->
+    <div class="chart" id="chart">
+      <svg viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#d4ff00" stop-opacity="0.2"/>
+            <stop offset="100%" stop-color="#d4ff00" stop-opacity="0"/>
+          </linearGradient>
+          <clipPath id="reveal">
+            <rect id="revealRect" x="0" y="-20" width="0" height="640"/>
+          </clipPath>
+        </defs>
+        <g clip-path="url(#reveal)">
+          <path class="area" id="chartArea"/>
+          <path class="line" id="chartLine"/>
+        </g>
+      </svg>
+      <span class="chart-label">Account growth, indexed</span>
     </div>
   </section>
 
-  <!-- 2. Numbers band -->
-  <section>
+  <!-- 2. Stat row -->
+  <section aria-label="Numbers">
     <div class="wrap">
-      <!--
-        Real, shareable figures only. To animate one, swap the placeholder for the
-        final display text and add data-count, e.g.
-        <div class="stat-value" data-count="2500000" data-prefix="£" data-suffix="+">£2,500,000+</div>
-      -->
+      <!-- Only figures Will can stand behind on a call. Confirm the $10M figure before going live. -->
       <div class="stats">
         <div>
-          <div class="stat-value">[£X]</div>
-          <p class="stat-label">ad spend I've written creative for</p>
+          <div class="stat-value">$10M+</div>
+          <p class="stat-label">Meta spend on accounts I've worked on</p>
         </div>
         <div>
-          <div class="stat-value">[X]</div>
-          <p class="stat-label">ads briefed and shipped</p>
+          <div class="stat-value">7+ mo</div>
+          <p class="stat-label">as a top-spending ad</p>
         </div>
         <div>
-          <div class="stat-value">[X]x</div>
-          <p class="stat-label">ROAS on top performers</p>
+          <div class="stat-value">15</div>
+          <p class="stat-label">person team led</p>
         </div>
         <div>
-          <div class="stat-value">[X] years</div>
-          <p class="stat-label">in DTC performance creative</p>
+          <div class="stat-value">Top</div>
+          <p class="stat-label">launch of the year, owned</p>
         </div>
       </div>
-      <p class="stats-note">Numbers from real accounts. Happy to walk you through them on a call.</p>
+      <p class="ladder">
+        <strong>Editor</strong><span class="arrow">&rarr;</span>
+        <strong>Creative Strategist</strong><span class="arrow">&rarr;</span>
+        <strong>Interim Head of Marketing</strong>
+      </p>
     </div>
   </section>
 
-  <!-- 3. The pitch -->
-  <section>
+  <!-- 3. Case studies (each also a dot on the hero chart) -->
+  <section id="work">
     <div class="wrap">
-      <h2 class="big">Most creative gets judged on how it looks. Mine gets judged on what it makes.</h2>
-      <p class="pitch-body">ROAS that holds as you scale. CPA that comes down, not up. AOV and margin protected, not traded for a cheap conversion.</p>
-      <p class="pitch-close">That's the job.</p>
-    </div>
-  </section>
-
-  <!-- 4. What I measure -->
-  <section>
-    <div class="wrap">
-      <p class="eyebrow">What I measure</p>
-      <div class="tiles">
-        <div class="tile">
-          <svg viewBox="0 0 32 32" aria-hidden="true"><polyline points="4,24 12,16 18,20 28,8"/><polyline points="21,8 28,8 28,15"/></svg>
-          <h3>ROAS at scale</h3>
-          <p>A winner holds as budget grows, not one good day.</p>
-        </div>
-        <div class="tile">
-          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><polyline points="16,9 16,16 21,19"/></svg>
-          <h3>CPA</h3>
-          <p>The number that decides if you can keep spending.</p>
-        </div>
-        <div class="tile">
-          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 10h20l-2 14H8z"/><path d="M12 10a4 4 0 0 1 8 0"/></svg>
-          <h3>AOV and margin</h3>
-          <p>The cheapest upsell often makes you the least money.</p>
-        </div>
-        <div class="tile">
-          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16s5-9 13-9 13 9 13 9-5 9-13 9S3 16 3 16z"/><circle cx="16" cy="16" r="4"/></svg>
-          <h3>Hook and hold rate</h3>
-          <p>The leading signal, never the finish line.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. Featured work -->
-  <section>
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Featured work</p>
-          <h2 class="big">Creative that earned its budget.</h2>
-        </div>
-        <a class="btn btn-ghost" href="work.html">See all work &rarr;</a>
-      </div>
-      <div class="work-grid">
-        <a class="work-card" href="work.html#katkin">
-          <div class="work-thumb"><img src="https://i.ytimg.com/vi/r-MDqRWYN7A/hqdefault.jpg" alt="KatKin ad still" loading="lazy"></div>
-          <div class="work-body">
-            <h3>KatKin</h3>
-            <p>Video editing and creative strategy for the Meta growth team, through FSVP.</p>
-            <p class="work-result ph">[Result placeholder]</p>
-          </div>
+      <p class="eyebrow">Case studies</p>
+      <h2 class="big">Research to brief to result.</h2>
+      <div class="case-grid" id="caseGrid">
+        <!-- TODO: link each card to its case study page once built -->
+        <a class="case-card" id="case-dog-bed" href="#case-dog-bed" data-x="560" data-y="410">
+          <span class="case-num">01</span>
+          <span class="case-name">US premium dog bed brand</span>
+          <h3>Editor to Interim Head of Marketing while the brand scaled to multi-million revenue</h3>
+          <div class="case-tags"><span class="chip">DTC</span><span class="chip">US</span><span class="chip">Meta</span><span class="chip">Launches</span></div>
+          <span class="case-more">Case study coming soon</span>
         </a>
-        <a class="work-card" href="work.html#petlab-co">
-          <div class="work-thumb"><img src="https://i.ytimg.com/vi/ybvUw7EqwhM/hqdefault.jpg" alt="PetLab Co. ad still" loading="lazy"></div>
-          <div class="work-body">
-            <h3>PetLab Co.</h3>
-            <p>High-performing ads built directly with the founder and Head of Innovation.</p>
-            <p class="work-result ph">[Result placeholder]</p>
-          </div>
+        <a class="case-card" id="case-katkin" href="#case-katkin" data-x="860" data-y="268">
+          <span class="case-num">02</span>
+          <span class="case-name">KatKin</span>
+          <h3>Weekly Meta creative that keeps landing in the top performers</h3>
+          <div class="case-tags"><span class="chip">Subscription</span><span class="chip">UK</span><span class="chip">Meta</span></div>
+          <span class="case-more">Case study coming soon</span>
         </a>
-        <a class="work-card" href="work.html#pelsbarn">
-          <div class="work-thumb"><img src="https://i.ytimg.com/vi/6qRAQwt2bAI/hqdefault.jpg" alt="Pelsbarn ad still" loading="lazy"></div>
-          <div class="work-body">
-            <h3>Pelsbarn</h3>
-            <p>From Senior Video Editor to Creative Strategy to Head of Marketing and Brand.</p>
-            <p class="work-result ph">[Result placeholder]</p>
-          </div>
+        <a class="case-card" id="case-wellness" href="#case-wellness" data-x="1100" data-y="118">
+          <span class="case-num">03</span>
+          <span class="case-name">Spec: wellness brand</span>
+          <h3>Full research-to-brief breakdown, self-initiated</h3>
+          <div class="case-tags"><span class="chip">Wellness</span><span class="chip">Spec</span></div>
+          <span class="case-more">Case study coming soon</span>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- 6. Testimonial -->
+  <!-- 4. Ads that drove results, each with a KPI card -->
   <section>
     <div class="wrap">
-      <blockquote>
-        <p class="quote"><span class="ph">[KatKin testimonial]</span></p>
-        <p class="quote-by"><strong class="ph">[Name]</strong>, <span class="ph">[Role]</span>, KatKin</p>
-      </blockquote>
+      <p class="eyebrow">Ads that drove results</p>
+      <h2 class="big">Every ad earns its place with a number.</h2>
+      <!--
+        Bracketed values are mock-up placeholders. Replace each with a rounded,
+        banded real figure, or an indexed one where the real value is confidential.
+      -->
+      <div class="ad-grid">
+        <article class="ad-card">
+          <div class="phone"><div class="phone-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ad video</div></div>
+          <div class="kpi">
+            <h3>Ad 1</h3>
+            <dl>
+              <dt>Format</dt><dd>UGC testimonial</dd>
+              <dt>Angle</dt><dd>Problem first</dd>
+              <dt>ROAS</dt><dd class="big-num ph">[2.5x+]</dd>
+              <dt>Spend</dt><dd class="ph">[$250k+]</dd>
+              <dt>Longevity</dt><dd class="ph">[Top spender 7+ months]</dd>
+              <dt>My role</dt><dd>Strategy, script</dd>
+            </dl>
+          </div>
+          <p class="why"><strong>Why it worked:</strong> <span class="ph">[One line]</span></p>
+        </article>
+        <article class="ad-card">
+          <div class="phone"><div class="phone-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ad video</div></div>
+          <div class="kpi">
+            <h3>Ad 2</h3>
+            <dl>
+              <dt>Format</dt><dd>VO storytelling</dd>
+              <dt>Angle</dt><dd>Comparison</dd>
+              <dt>ROAS</dt><dd class="big-num ph">[2x+]</dd>
+              <dt>Spend</dt><dd class="ph">[$100k+]</dd>
+              <dt>Longevity</dt><dd class="ph">[Top 5 for 4 months]</dd>
+              <dt>My role</dt><dd>Strategy, edit</dd>
+            </dl>
+          </div>
+          <p class="why"><strong>Why it worked:</strong> <span class="ph">[One line]</span></p>
+        </article>
+        <article class="ad-card">
+          <div class="phone"><div class="phone-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ad video</div></div>
+          <div class="kpi">
+            <h3>Ad 3</h3>
+            <dl>
+              <dt>Format</dt><dd>POV skit</dd>
+              <dt>Angle</dt><dd>Social proof</dd>
+              <dt>ROAS</dt><dd class="big-num ph">[3x+]</dd>
+              <dt>Spend</dt><dd class="ph">[$50k+]</dd>
+              <dt>Longevity</dt><dd class="ph">[Top 10 for 3 months]</dd>
+              <dt>My role</dt><dd>Strategy, script, edit</dd>
+            </dl>
+          </div>
+          <p class="why"><strong>Why it worked:</strong> <span class="ph">[One line]</span></p>
+        </article>
+      </div>
+      <p class="numbers-note">Where a client's figures are confidential, they're shown as bands or against the account average. Happy to walk through any of them on a call.</p>
     </div>
   </section>
 
-  <!-- 7. Split CTA -->
-  <section>
-    <div class="wrap split">
-      <div class="split-card">
-        <h2>Founder with ads that have stalled?</h2>
-        <a class="btn btn-ghost" href="for-founders.html">For Founders &rarr;</a>
+  <!-- 5. Work with me -->
+  <section id="work-with-me">
+    <div class="wrap">
+      <p class="eyebrow">Work with me</p>
+      <h2 class="big">In-house or freelance.</h2>
+      <div class="split">
+        <div class="split-card">
+          <p class="eyebrow">Hiring</p>
+          <h3>Bring me in-house.</h3>
+          <p>Open to Senior Creative Strategist and creative lead roles in DTC.</p>
+          <!-- TODO: email on the FSVP domain (the old Gmail is being dropped) -->
+          <a class="btn btn-ghost" href="#">Email me &rarr;</a>
+        </div>
+        <div class="split-card accent">
+          <p class="eyebrow">Freelance</p>
+          <h3>Bring me in on your account.</h3>
+          <p>Research, briefs and iteration on live ads, alongside your team.</p>
+          <!-- TODO: booking link -->
+          <a class="btn" href="#">Book a call</a>
+        </div>
       </div>
-      <div class="split-card accent">
-        <h2>Ready to talk?</h2>
-        <!-- TODO: booking link -->
-        <a class="btn" href="#">Book a 20 min call</a>
-      </div>
+      <p class="contact-line">
+        <!-- TODO: email and booking link -->
+        <a href="#"><span class="ph">[email on FSVP domain]</span></a>
+        <span class="sep">/</span>
+        <a href="#">Book a call &rarr;</a>
+      </p>
     </div>
   </section>
 
@@ -520,63 +713,83 @@
   <div class="wrap">
     <span class="footer-name">Will Beller</span>
     <ul class="footer-links">
-      <li><a href="mailto:wilhelm.beller@gmail.com">wilhelm.beller@gmail.com</a></li>
-      <!-- TODO: LinkedIn and First Strike links -->
+      <!-- TODO: email and LinkedIn links -->
+      <li><a href="#"><span class="ph">[email]</span></a></li>
       <li><a href="#">LinkedIn</a></li>
-      <li><a href="#">First Strike</a></li>
     </ul>
   </div>
 </footer>
 
 <script>
-// Hero chart: reveal the line left to right on load (about 1.5s)
-(function drawChart() {
+(function chart() {
+  // Indexed growth shape (viewBox 1200 x 600). No axis values on purpose.
+  const pts = [
+    [0,520],[70,508],[130,526],[200,500],[260,512],[330,486],[390,494],[450,462],
+    [510,448],[560,410],[620,396],[680,360],[740,338],[800,296],[860,268],
+    [920,226],[980,196],[1040,150],[1100,118],[1160,84],[1200,62]
+  ];
+  const line = "M" + pts.map(p => p.join(",")).join(" L");
+  document.getElementById("chartLine").setAttribute("d", line);
+  document.getElementById("chartArea").setAttribute("d", line + " L1200,600 L0,600 Z");
+
+  const chart = document.getElementById("chart");
+  const cards = [...document.querySelectorAll(".case-card")];
+  const dots = [];
+
+  function setActive(id) {
+    cards.forEach(c => c.classList.toggle("active", c.id === id));
+    dots.forEach(d => d.classList.toggle("active", d.dataset.case === id));
+  }
+
+  // One dot per case card, placed in % so it tracks the stretched SVG
+  cards.forEach(card => {
+    const x = +card.dataset.x, y = +card.dataset.y;
+    const name = card.querySelector(".case-name").textContent;
+    const headline = card.querySelector("h3").textContent;
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "dot";
+    dot.dataset.case = card.id;
+    dot.dataset.x = x;
+    dot.style.left = (x / 1200 * 100) + "%";
+    dot.style.top = (y / 600 * 100) + "%";
+    dot.setAttribute("aria-label", "Case study: " + name + ". " + headline);
+    dot.innerHTML = '<span class="dot-tip"><span class="tag"></span><strong></strong></span>';
+    dot.querySelector(".tag").textContent = name;
+    dot.querySelector("strong").textContent = headline;
+    dot.addEventListener("click", () => {
+      setActive(card.id);
+      card.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+      history.replaceState(null, "", "#" + card.id);
+    });
+    dot.addEventListener("mouseenter", () => setActive(card.id));
+    dot.addEventListener("mouseleave", () => setActive(null));
+    chart.appendChild(dot);
+    dots.push(dot);
+
+    card.addEventListener("mouseenter", () => setActive(card.id));
+    card.addEventListener("mouseleave", () => setActive(null));
+    card.addEventListener("click", e => {
+      // No case pages yet: keep the click from jumping the page
+      if (card.getAttribute("href") === "#" + card.id) { e.preventDefault(); setActive(card.id); }
+    });
+  });
+
+  // Reveal the line left to right, showing each dot as the line reaches it
   const rect = document.getElementById("revealRect");
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce) { rect.setAttribute("width", 1200); return; }
-  const duration = 1500;
-  const start = performance.now();
+  const showUpTo = w => dots.forEach(d => { if (+d.dataset.x <= w + 1) d.classList.add("shown"); });
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    rect.setAttribute("width", 1200); showUpTo(1200); return;
+  }
+  const duration = 1600, start = performance.now();
   function frame(now) {
     const t = Math.min((now - start) / duration, 1);
-    const eased = 1 - Math.pow(1 - t, 3);
-    rect.setAttribute("width", 1200 * eased);
+    const w = 1200 * (1 - Math.pow(1 - t, 3));
+    rect.setAttribute("width", w);
+    showUpTo(w);
     if (t < 1) requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
-})();
-
-// Numbers band: count up any stat with data-count when it scrolls into view.
-// Placeholders without data-count are left as they are.
-(function countUp() {
-  const stats = document.querySelectorAll(".stat-value[data-count]");
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!stats.length || reduce || !("IntersectionObserver" in window)) return;
-
-  function format(el, n) {
-    const decimals = parseInt(el.dataset.decimals || "0", 10);
-    const value = n.toLocaleString("en-GB", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
-    return (el.dataset.prefix || "") + value + (el.dataset.suffix || "");
-  }
-
-  function run(el) {
-    const target = parseFloat(el.dataset.count);
-    const duration = 1400;
-    const start = performance.now();
-    function frame(now) {
-      const t = Math.min((now - start) / duration, 1);
-      el.textContent = format(el, target * (1 - Math.pow(1 - t, 3)));
-      if (t < 1) requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-  }
-
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { run(e.target); io.unobserve(e.target); }
-    });
-  }, { threshold: 0.5 });
-
-  stats.forEach(el => { el.textContent = format(el, 0); io.observe(el); });
 })();
 </script>
 
