@@ -4,13 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>For Founders | Will Beller</title>
-  <meta name="description" content="Paid Meta creative and growth for DTC brands. Creative Strategist and Creative Lead, specialist in pet brands.">
+  <meta name="description" content="I find the ads that scale DTC brands on Meta. Creative strategy and creative lead for founders, specialist in pet brands.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
   <style>
+    :root { --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
     section { padding: 104px 0; }
     section + section { border-top: 1px solid var(--border); }
 
     .eyebrow {
+      font-family: var(--mono);
       font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.14em;
@@ -273,6 +278,103 @@
       align-self: center;
     }
 
+
+    /* Stat row and worked-on line under the hero */
+    .ff-stats {
+      margin-top: 72px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .stat-value {
+      font-family: var(--mono);
+      font-size: clamp(1.9rem, 3.8vw, 2.7rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--accent);
+    }
+    .stat-label { margin-top: 12px; color: #b0b0b0; font-size: 0.92rem; max-width: 230px; }
+    .worked-on {
+      margin-top: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px 28px;
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+    .worked-on .eyebrow { margin: 0; }
+
+    /* Proof: ads inline */
+    .proof-grid {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .proof {
+      padding: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .phone {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      border: 2px solid #2e2e2e;
+      border-radius: 18px;
+      background: #050505;
+      overflow: hidden;
+    }
+    .phone .lite { position: absolute; inset: 0; padding: 0; border: 0; background: #050505; cursor: pointer; }
+    .phone .lite img, .phone iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+    .phone .lite .play {
+      position: absolute; top: 50%; left: 50%;
+      width: 52px; height: 52px; margin: -26px 0 0 -26px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.2s;
+    }
+    .phone .lite:hover .play, .phone .lite:focus-visible .play { transform: scale(1.1); }
+    .phone .lite .play svg { width: 18px; height: 18px; fill: var(--accent); margin-left: 3px; }
+    .proof-brand {
+      margin-top: 18px;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .proof-nums { margin-top: 6px; font-family: var(--mono); font-size: 0.9rem; }
+    .proof-nums strong { color: var(--accent); font-weight: 600; }
+    .proof-line { margin-top: 10px; color: #b0b0b0; font-size: 0.92rem; }
+    .proof-more { margin-top: 32px; }
+    .proof-more a { color: var(--text); font-weight: 600; text-decoration: none; }
+    .proof-more a:hover { color: var(--accent); }
+
+    /* Service headings by outcome */
+    .service-tag {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .best-if { margin: -6px 0 22px; color: #b0b0b0; font-size: 0.95rem; }
+    .services-cta { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+    .services-cta .services-note { margin: 0; }
+
+    @media (max-width: 960px) {
+      .ff-stats { grid-template-columns: repeat(2, 1fr); row-gap: 36px; }
+      .proof-grid { grid-template-columns: 1fr; max-width: 420px; }
+    }
+
     @media (max-width: 960px) {
       .loop { grid-template-columns: repeat(2, 1fr); }
       .about { grid-template-columns: 1fr; gap: 8px; }
@@ -321,21 +423,47 @@
     <div class="wrap">
       <p class="eyebrow">For Founders</p>
       <h1>I find the ads that scale your brand on Meta<span>.</span></h1>
-      <p class="lead">Paid Meta creative and growth for DTC brands. I research the angles, write the hooks, brief and train the editors, and test until we find what scales. Specialist in pet brands.</p>
+      <p class="lead">Paid Meta creative for DTC brands. I research the angles, write the hooks, brief the editors and get new ads live every week, then test until we find what scales. Specialist in pet brands.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://calendar.app.google/o14BcJ9H6na1sNJH8" target="_blank" rel="noopener">Book a call</a>
         <a class="btn btn-ghost" href="work.html">See the work &rarr;</a>
       </div>
-      <div class="diff">
-        <strong>Operator brain, creative hands.</strong>
-        <ul class="metrics" aria-label="What every creative decision is judged on">
-          <li>ROAS</li>
-          <li>Margin</li>
-          <li>AOV</li>
-          <li>RPV</li>
-          <li>Take rate</li>
-        </ul>
+      <div class="ff-stats">
+        <div><div class="stat-value">$10M+</div><p class="stat-label">Meta spend on accounts I've worked on</p></div>
+        <div><div class="stat-value">3x</div><p class="stat-label">ROAS on the launch ad every new ad is still measured against</p></div>
+        <div><div class="stat-value">$1M+</div><p class="stat-label">spend behind a single ad I edited and strategised</p></div>
+        <div><div class="stat-value">4 yrs</div><p class="stat-label">a script of mine stayed a top performer</p></div>
       </div>
+      <p class="worked-on"><span class="eyebrow">Worked on</span><span>PetLab Co.</span><span>Pelsbarn</span><span>KatKin</span></p>
+    </div>
+  </section>
+
+  <!-- Proof: ads inline -->
+  <section id="proof">
+    <div class="wrap">
+      <p class="eyebrow">Proof</p>
+      <h2 class="big">Ads I've made that scaled.</h2>
+      <div class="proof-grid">
+        <article class="proof">
+          <div class="phone"><button type="button" class="lite" data-yt="Gwr0U9_YABk" aria-label="Play Pelsbarn &middot; Editor &amp; Creative Strategist ad"><img src="https://i.ytimg.com/vi/Gwr0U9_YABk/hqdefault.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button></div>
+          <p class="proof-brand">Pelsbarn &middot; Editor &amp; Creative Strategist</p>
+          <p class="proof-nums"><strong>3x ROAS</strong> &middot; $900k &middot; 3+ yrs</p>
+          <p class="proof-line">The launch ad for a brand-new product, and still the benchmark.</p>
+        </article>
+        <article class="proof">
+          <div class="phone"><button type="button" class="lite" data-yt="Kr1BIoq2mvY" aria-label="Play Pelsbarn &middot; Editor &amp; Creative Strategist ad"><img src="https://i.ytimg.com/vi/Kr1BIoq2mvY/hqdefault.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button></div>
+          <p class="proof-brand">Pelsbarn &middot; Editor &amp; Creative Strategist</p>
+          <p class="proof-nums"><strong>2.5x ROAS</strong> &middot; $1M+ &middot; 2+ yrs</p>
+          <p class="proof-line">A clean product showcase that let the quality do the selling.</p>
+        </article>
+        <article class="proof">
+          <div class="phone"><button type="button" class="lite" data-yt="DJwl6GcbWj0" aria-label="Play PetLab Co. &middot; Copywriter &amp; Editor ad"><img src="https://i.ytimg.com/vi/DJwl6GcbWj0/hqdefault.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button></div>
+          <p class="proof-brand">PetLab Co. &middot; Copywriter &amp; Editor</p>
+          <p class="proof-nums"><strong>2.26x ROAS</strong> &middot; $750k+ &middot; 4 yrs</p>
+          <p class="proof-line">A testimonial story I scripted, still running long after I left.</p>
+        </article>
+      </div>
+      <p class="proof-more"><a href="work.html">See all the work &rarr;</a></p>
     </div>
   </section>
 
@@ -344,7 +472,7 @@
     <div class="wrap">
       <p class="eyebrow">How I find winners</p>
       <h2 class="big">The Winner Loop</h2>
-      <p class="lead">Most creatives stop at "does it look good". I judge every creative decision on what it does to your numbers.</p>
+      <p class="lead">Most creative teams optimise for CTR and output volume. I judge every creative decision on what it does to your ROAS and margin.</p>
       <ol class="loop">
         <li>
           <h3>Research</h3>
@@ -381,24 +509,32 @@
       <h2 class="big">Two ways to work together.</h2>
       <div class="services">
         <div class="service">
-          <h3>Creative Strategist</h3>
+          <p class="service-tag">Creative Strategist</p>
+          <h3>I brief, your team builds.</h3>
+          <p class="best-if">Best if you already have editors or creators and need the angles, hooks and briefs that make them hit.</p>
           <ul>
             <li>Customer research and angle development</li>
             <li>Hooks, scripts and creator briefs</li>
+            <li>Offer and landing page angles to match the ads</li>
             <li>Testing plans and performance reviews (CTR, hook and hold rate, CPA, ROAS)</li>
           </ul>
         </div>
         <div class="service">
-          <h3>Creative Lead</h3>
+          <p class="service-tag">Creative Lead</p>
+          <h3>I run the whole creative engine.</h3>
+          <p class="best-if">Best if you want new ads live every week without managing the creative process yourself.</p>
           <ul>
             <li>Runs the full creative engine with your team or mine (First Strike)</li>
             <li>Briefing, training and QA of editors and creators</li>
             <li>Weekly cadence: briefs Monday, delivery Friday</li>
-            <li>Creative tied to margin, AOV and take rate, not just output volume</li>
+            <li>Creative judged on margin, AOV and subscription take rate, not output volume</li>
           </ul>
         </div>
       </div>
-      <p class="services-note">Fractional or project based. Backed by First Strike, my small creative agency, for production capacity.</p>
+      <div class="services-cta">
+        <a class="btn btn-primary" href="https://calendar.app.google/o14BcJ9H6na1sNJH8" target="_blank" rel="noopener">Book a call</a>
+        <p class="services-note">Fractional or project based. Backed by First Strike, my small creative agency, for production capacity.</p>
+      </div>
     </div>
   </section>
 
@@ -408,9 +544,11 @@
       <p class="eyebrow">Who I'm a fit for</p>
       <h2 class="big">Is this you?</h2>
       <ul class="fit">
-        <li><span>DTC brands already spending on Meta</span></li>
-        <li><span>Brands with a product that works but ads that have plateaued</span></li>
-        <li><span>Pet brands especially</span></li>
+        <li><span>One or two ads are carrying your whole account</span></li>
+        <li><span>New creative burns out within a week or two</span></li>
+        <li><span>You have editors, but nobody owning the angles and briefs</span></li>
+        <li><span>Your product works, but your ads have plateaued</span></li>
+        <li><span>You're a pet brand. I've spent my career inside them: PetLab Co., Pelsbarn and KatKin.</span></li>
       </ul>
     </div>
   </section>

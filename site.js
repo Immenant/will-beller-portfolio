@@ -56,3 +56,19 @@
     }, 2200);
   }
 })();
+
+/* Click-to-play YouTube: swap the thumbnail button for the player */
+(function () {
+  var btns = document.querySelectorAll(".lite[data-yt]");
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].addEventListener("click", function () {
+      var btn = this;
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube.com/embed/" + btn.getAttribute("data-yt") + "?autoplay=1&rel=0&playsinline=1";
+      f.allow = "autoplay; encrypted-media; picture-in-picture";
+      f.allowFullscreen = true;
+      f.title = (btn.getAttribute("aria-label") || "Ad video").replace(/^Play /, "");
+      btn.parentNode.replaceChild(f, btn);
+    });
+  }
+})();

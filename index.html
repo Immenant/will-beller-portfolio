@@ -675,7 +675,7 @@
         <!-- TODO: link each card to its case study page once built -->
         <a class="case-card" id="case-dog-bed" href="#case-dog-bed" data-x="560" data-y="410">
           <span class="case-num">01</span>
-          <span class="case-name">US premium dog bed brand</span>
+          <span class="case-name">Pelsbarn</span>
           <h3>Editor to Interim Head of Marketing while the brand scaled to multi-million revenue</h3>
           <div class="case-tags"><span class="chip">DTC</span><span class="chip">US</span><span class="chip">Meta</span><span class="chip">Launches</span></div>
           <span class="case-more">Case study coming soon</span>
@@ -709,9 +709,9 @@
       -->
       <div class="ad-grid">
         <article class="ad-card">
-          <div class="phone"><button type="button" class="lite" data-yt="Kr1BIoq2mvY" aria-label="Play Ad 1, US premium dog bed brand"><img src="https://i.ytimg.com/vi/Kr1BIoq2mvY/hqdefault.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button></div>
+          <div class="phone"><button type="button" class="lite" data-yt="Kr1BIoq2mvY" aria-label="Play Ad 1, Pelsbarn"><img src="https://i.ytimg.com/vi/Kr1BIoq2mvY/hqdefault.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button></div>
           <div class="kpi">
-            <span class="brand">US premium dog bed brand</span>
+            <span class="brand">Pelsbarn</span>
             <h3>Ad 1</h3>
             <dl>
               <dt>Format</dt><dd>Product showcase</dd>
@@ -725,9 +725,9 @@
           <p class="why"><strong>Why it worked:</strong> Simple, clean and good to look at. It showed what the product does and how well it's made within seconds, then let the quality do the selling.</p>
         </article>
         <article class="ad-card">
-          <div class="phone"><button type="button" class="lite" data-yt="Gwr0U9_YABk" aria-label="Play Ad 2, US premium dog bed brand"><img src="https://i.ytimg.com/vi/Gwr0U9_YABk/hqdefault.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button></div>
+          <div class="phone"><button type="button" class="lite" data-yt="Gwr0U9_YABk" aria-label="Play Ad 2, Pelsbarn"><img src="https://i.ytimg.com/vi/Gwr0U9_YABk/hqdefault.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button></div>
           <div class="kpi">
-            <span class="brand">US premium dog bed brand</span>
+            <span class="brand">Pelsbarn</span>
             <h3>Ad 2</h3>
             <dl>
               <dt>Format</dt><dd>Problem / solution</dd>
@@ -819,17 +819,6 @@
 </footer>
 
 <script>
-document.querySelectorAll(".phone .lite").forEach(btn => {
-  btn.addEventListener("click", () => {
-    const f = document.createElement("iframe");
-    f.src = "https://www.youtube.com/embed/" + btn.dataset.yt + "?autoplay=1&rel=0&playsinline=1";
-    f.allow = "autoplay; encrypted-media; picture-in-picture";
-    f.allowFullscreen = true;
-    f.title = btn.getAttribute("aria-label").replace(/^Play /, "");
-    btn.replaceWith(f);
-  });
-});
-
 (function chart() {
   // Indexed growth shape (viewBox 1200 x 600). No axis values on purpose.
   const pts = [

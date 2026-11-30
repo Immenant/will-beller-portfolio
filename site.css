@@ -238,6 +238,7 @@ html.ff-arriving::before {
 .ff-reveal .hero .wrap > :nth-child(3) { animation-delay: 0.61s; }
 .ff-reveal .hero .wrap > :nth-child(4) { animation-delay: 0.69s; }
 .ff-reveal .hero .wrap > :nth-child(5) { animation-delay: 0.77s; }
+.ff-reveal .hero .wrap > :nth-child(6) { animation-delay: 0.85s; }
 
 @keyframes ff-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
 
