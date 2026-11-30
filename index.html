@@ -511,8 +511,7 @@
       <li><a href="#work">Work</a></li>
       <li><a href="#work-with-me">Work with me</a></li>
     </ul>
-    <!-- TODO: booking link -->
-    <a class="btn btn-primary btn-sm" href="#">Book a call</a>
+    <a class="btn btn-primary btn-sm" href="https://calendar.app.google/o14BcJ9H6na1sNJH8" target="_blank" rel="noopener">Book a call</a>
   </div>
 </nav>
 
@@ -585,8 +584,8 @@
     </div>
   </section>
 
-  <!-- 3. Case studies (each also a dot on the hero chart) -->
-  <section id="work">
+  <!-- 3. Case studies (each also a dot on the hero chart). Hidden until the case studies are written. -->
+  <section id="case-studies" hidden>
     <div class="wrap">
       <p class="eyebrow">Case studies</p>
       <h2 class="big">Research to brief to result.</h2>
@@ -618,7 +617,7 @@
   </section>
 
   <!-- 4. Ads that drove results, each with a KPI card -->
-  <section>
+  <section id="work">
     <div class="wrap">
       <p class="eyebrow">Ads that drove results</p>
       <h2 class="big">Every ad earns its place with a number.</h2>
@@ -687,22 +686,19 @@
           <p class="eyebrow">Hiring</p>
           <h3>Bring me in-house.</h3>
           <p>Open to Senior Creative Strategist and creative lead roles in DTC.</p>
-          <!-- TODO: email on the FSVP domain (the old Gmail is being dropped) -->
-          <a class="btn btn-ghost" href="#">Email me &rarr;</a>
+          <a class="btn btn-ghost" href="mailto:will.beller@firststrikevp.com">Email me &rarr;</a>
         </div>
         <div class="split-card accent">
           <p class="eyebrow">Freelance</p>
           <h3>Bring me in on your account.</h3>
           <p>Research, briefs and iteration on live ads, alongside your team.</p>
-          <!-- TODO: booking link -->
-          <a class="btn" href="#">Book a call</a>
+          <a class="btn" href="https://calendar.app.google/o14BcJ9H6na1sNJH8" target="_blank" rel="noopener">Book a call</a>
         </div>
       </div>
       <p class="contact-line">
-        <!-- TODO: email and booking link -->
-        <a href="#"><span class="ph">[email on FSVP domain]</span></a>
+        <a href="mailto:will.beller@firststrikevp.com">will.beller@firststrikevp.com</a>
         <span class="sep">/</span>
-        <a href="#">Book a call &rarr;</a>
+        <a href="https://calendar.app.google/o14BcJ9H6na1sNJH8" target="_blank" rel="noopener">Book a call &rarr;</a>
       </p>
     </div>
   </section>
@@ -713,9 +709,8 @@
   <div class="wrap">
     <span class="footer-name">Will Beller</span>
     <ul class="footer-links">
-      <!-- TODO: email and LinkedIn links -->
-      <li><a href="#"><span class="ph">[email]</span></a></li>
-      <li><a href="#">LinkedIn</a></li>
+      <li><a href="mailto:will.beller@firststrikevp.com">will.beller@firststrikevp.com</a></li>
+      <li><a href="https://www.linkedin.com/in/wilhelm-s-beller/" target="_blank" rel="noopener">LinkedIn</a></li>
     </ul>
   </div>
 </footer>
@@ -733,7 +728,7 @@
   document.getElementById("chartArea").setAttribute("d", line + " L1200,600 L0,600 Z");
 
   const chart = document.getElementById("chart");
-  const cards = [...document.querySelectorAll(".case-card")];
+  const cards = [...document.querySelectorAll("section:not([hidden]) .case-card")];
   const dots = [];
 
   function setActive(id) {
