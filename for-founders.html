@@ -290,6 +290,15 @@
       .final .email { flex: 1 1 100%; text-align: center; padding: 8px 0; }
     }
   </style>
+  <script>
+    // Cover the page before first paint when arriving via the For Founders transition
+    try {
+      if (sessionStorage.getItem("ff-wipe") === "1") {
+        sessionStorage.removeItem("ff-wipe");
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("ff-arriving");
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body>
 
@@ -446,5 +455,6 @@
   </div>
 </footer>
 
+<script src="site.js"></script>
 </body>
 </html>
