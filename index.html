@@ -317,13 +317,13 @@
     .ad-grid {
       margin-top: 48px;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 20px;
     }
 
     .ad-card {
       display: grid;
-      grid-template-columns: 140px 1fr;
+      grid-template-columns: 180px 1fr;
       gap: 20px;
       padding: 20px;
       background: var(--surface);
@@ -353,6 +353,55 @@
       margin-left: -17%;
       border-radius: 4px;
       background: #1e1e1e;
+    }
+
+    .phone .lite {
+      position: absolute;
+      inset: 0;
+      padding: 0;
+      border: 0;
+      background: #050505;
+      cursor: pointer;
+    }
+
+    .phone .lite img,
+    .phone iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: 0;
+    }
+
+    .phone .lite .play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 48px;
+      height: 48px;
+      margin: -24px 0 0 -24px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s;
+    }
+
+    .phone .lite:hover .play,
+    .phone .lite:focus-visible .play { transform: scale(1.1); }
+    .phone .lite .play svg { width: 18px; height: 18px; fill: var(--accent); margin-left: 3px; }
+
+    .kpi .brand {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
     }
 
     .phone-ph {
@@ -473,7 +522,7 @@
     /* ── Responsive ── */
     @media (max-width: 1100px) {
       .ad-grid { grid-template-columns: 1fr; max-width: 620px; }
-      .ad-card { grid-template-columns: 170px 1fr; }
+      .ad-card { grid-template-columns: 180px 1fr; }
     }
 
     @media (max-width: 960px) {
@@ -508,8 +557,8 @@
     <a class="site-logo" href="index.html">Will Beller</a>
     <ul class="site-links">
       <li><a href="index.html" aria-current="page">Home</a></li>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#work-with-me">Work with me</a></li>
+      <li><a href="for-founders.html">For Founders</a></li>
+      <li><a href="work.html">My Work</a></li>
     </ul>
     <a class="btn btn-primary btn-sm" href="https://calendar.app.google/o14BcJ9H6na1sNJH8" target="_blank" rel="noopener">Book a call</a>
   </div>
@@ -557,7 +606,6 @@
   <!-- 2. Stat row -->
   <section aria-label="Numbers">
     <div class="wrap">
-      <!-- Only figures Will can stand behind on a call. Confirm the $10M figure before going live. -->
       <div class="stats">
         <div>
           <div class="stat-value">$10M+</div>
@@ -627,46 +675,65 @@
       -->
       <div class="ad-grid">
         <article class="ad-card">
-          <div class="phone"><div class="phone-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ad video</div></div>
+          <div class="phone"><button type="button" class="lite" data-yt="Kr1BIoq2mvY" aria-label="Play Ad 1, US premium dog bed brand"><img src="https://i.ytimg.com/vi/Kr1BIoq2mvY/hqdefault.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button></div>
           <div class="kpi">
+            <span class="brand">US premium dog bed brand</span>
             <h3>Ad 1</h3>
             <dl>
-              <dt>Format</dt><dd>UGC testimonial</dd>
-              <dt>Angle</dt><dd>Problem first</dd>
-              <dt>ROAS</dt><dd class="big-num ph">[2.5x+]</dd>
-              <dt>Spend</dt><dd class="ph">[$250k+]</dd>
-              <dt>Longevity</dt><dd class="ph">[Top spender 7+ months]</dd>
-              <dt>My role</dt><dd>Strategy, script</dd>
+              <dt>Format</dt><dd class="ph">[Format]</dd>
+              <dt>Angle</dt><dd class="ph">[Angle]</dd>
+              <dt>ROAS</dt><dd class="big-num ph">[ROAS]</dd>
+              <dt>Spend</dt><dd class="ph">[Spend]</dd>
+              <dt>Longevity</dt><dd class="ph">[Longevity]</dd>
+              <dt>My role</dt><dd class="ph">[Role]</dd>
             </dl>
           </div>
           <p class="why"><strong>Why it worked:</strong> <span class="ph">[One line]</span></p>
         </article>
         <article class="ad-card">
-          <div class="phone"><div class="phone-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ad video</div></div>
+          <div class="phone"><button type="button" class="lite" data-yt="Gwr0U9_YABk" aria-label="Play Ad 2, US premium dog bed brand"><img src="https://i.ytimg.com/vi/Gwr0U9_YABk/hqdefault.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button></div>
           <div class="kpi">
+            <span class="brand">US premium dog bed brand</span>
             <h3>Ad 2</h3>
             <dl>
-              <dt>Format</dt><dd>VO storytelling</dd>
-              <dt>Angle</dt><dd>Comparison</dd>
-              <dt>ROAS</dt><dd class="big-num ph">[2x+]</dd>
-              <dt>Spend</dt><dd class="ph">[$100k+]</dd>
-              <dt>Longevity</dt><dd class="ph">[Top 5 for 4 months]</dd>
-              <dt>My role</dt><dd>Strategy, edit</dd>
+              <dt>Format</dt><dd class="ph">[Format]</dd>
+              <dt>Angle</dt><dd class="ph">[Angle]</dd>
+              <dt>ROAS</dt><dd class="big-num ph">[ROAS]</dd>
+              <dt>Spend</dt><dd class="ph">[Spend]</dd>
+              <dt>Longevity</dt><dd class="ph">[Longevity]</dd>
+              <dt>My role</dt><dd class="ph">[Role]</dd>
             </dl>
           </div>
           <p class="why"><strong>Why it worked:</strong> <span class="ph">[One line]</span></p>
         </article>
         <article class="ad-card">
-          <div class="phone"><div class="phone-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Ad video</div></div>
+          <div class="phone"><button type="button" class="lite" data-yt="r-MDqRWYN7A" aria-label="Play Ad 3, KatKin"><img src="https://i.ytimg.com/vi/r-MDqRWYN7A/hqdefault.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button></div>
           <div class="kpi">
+            <span class="brand">KatKin</span>
             <h3>Ad 3</h3>
             <dl>
-              <dt>Format</dt><dd>POV skit</dd>
-              <dt>Angle</dt><dd>Social proof</dd>
-              <dt>ROAS</dt><dd class="big-num ph">[3x+]</dd>
-              <dt>Spend</dt><dd class="ph">[$50k+]</dd>
-              <dt>Longevity</dt><dd class="ph">[Top 10 for 3 months]</dd>
-              <dt>My role</dt><dd>Strategy, script, edit</dd>
+              <dt>Format</dt><dd class="ph">[Format]</dd>
+              <dt>Angle</dt><dd class="ph">[Angle]</dd>
+              <dt>ROAS</dt><dd class="big-num ph">[ROAS]</dd>
+              <dt>Spend</dt><dd class="ph">[Spend]</dd>
+              <dt>Longevity</dt><dd class="ph">[Longevity]</dd>
+              <dt>My role</dt><dd class="ph">[Role]</dd>
+            </dl>
+          </div>
+          <p class="why"><strong>Why it worked:</strong> <span class="ph">[One line]</span></p>
+        </article>
+        <article class="ad-card">
+          <div class="phone"><button type="button" class="lite" data-yt="DJwl6GcbWj0" aria-label="Play Ad 4, PetLab Co."><img src="https://i.ytimg.com/vi/DJwl6GcbWj0/hqdefault.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button></div>
+          <div class="kpi">
+            <span class="brand">PetLab Co.</span>
+            <h3>Ad 4</h3>
+            <dl>
+              <dt>Format</dt><dd class="ph">[Format]</dd>
+              <dt>Angle</dt><dd class="ph">[Angle]</dd>
+              <dt>ROAS</dt><dd class="big-num ph">[ROAS]</dd>
+              <dt>Spend</dt><dd class="ph">[Spend]</dd>
+              <dt>Longevity</dt><dd class="ph">[Longevity]</dd>
+              <dt>My role</dt><dd class="ph">[Role]</dd>
             </dl>
           </div>
           <p class="why"><strong>Why it worked:</strong> <span class="ph">[One line]</span></p>
@@ -716,6 +783,17 @@
 </footer>
 
 <script>
+document.querySelectorAll(".phone .lite").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const f = document.createElement("iframe");
+    f.src = "https://www.youtube.com/embed/" + btn.dataset.yt + "?autoplay=1&rel=0&playsinline=1";
+    f.allow = "autoplay; encrypted-media; picture-in-picture";
+    f.allowFullscreen = true;
+    f.title = btn.getAttribute("aria-label").replace(/^Play /, "");
+    btn.replaceWith(f);
+  });
+});
+
 (function chart() {
   // Indexed growth shape (viewBox 1200 x 600). No axis values on purpose.
   const pts = [

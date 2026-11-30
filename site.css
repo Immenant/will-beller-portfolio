@@ -129,7 +129,8 @@ a { color: inherit; }
   list-style: none;
 }
 
-.footer-links a {
+.footer-links a,
+.footer-links .footer-note {
   color: var(--muted);
   font-size: 0.88rem;
   text-decoration: none;
