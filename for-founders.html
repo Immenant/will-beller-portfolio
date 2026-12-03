@@ -207,27 +207,6 @@
       font-weight: 700;
     }
 
-    /* ── About ── */
-    .about {
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 56px;
-    }
-
-    .about-body p {
-      font-size: 1.1rem;
-      color: #c0c0c0;
-      line-height: 1.7;
-      max-width: 640px;
-    }
-
-    .about-body p + p { margin-top: 20px; }
-
-    .about-body .kicker {
-      color: var(--text);
-      font-weight: 600;
-    }
-
     /* ── Testimonials ── */
     .quotes {
       margin-top: 48px;
@@ -473,19 +452,6 @@
     .faq summary:hover { color: var(--accent); }
     .faq details p { padding: 0 40px 24px 0; color: #b0b0b0; line-height: 1.65; }
 
-    /* Photo in About */
-    .about-photo {
-      display: block;
-      margin-top: 28px;
-      width: 100%;
-      max-width: 240px;
-      height: auto;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      border-radius: var(--radius);
-      background: var(--surface);
-    }
-
     @media (max-width: 960px) {
       .cs { grid-template-columns: 1fr; gap: 36px; }
       .cs-video { max-width: 280px; }
@@ -500,7 +466,6 @@
 
     @media (max-width: 960px) {
       .loop { grid-template-columns: repeat(2, 1fr); }
-      .about { grid-template-columns: 1fr; gap: 8px; }
     }
 
     @media (max-width: 700px) {
@@ -705,22 +670,6 @@
         <li><span>Your product works, but your ads have plateaued</span></li>
         <li><span>You're a pet brand. I've spent my career inside them: PetLab Co., Pelsbarn and KatKin.</span></li>
       </ul>
-    </div>
-  </section>
-
-  <!-- About -->
-  <section id="about">
-    <div class="wrap about">
-      <div>
-        <p class="eyebrow">About</p>
-        <h2 class="big">Hi, I'm Will.</h2>
-        <img class="about-photo" src="images/will.jpg" alt="Will Beller on a sofa, holding a cream puppy" width="640" height="800" loading="lazy">
-      </div>
-      <div class="about-body">
-        <p>I started out editing DTC ads at PetLab Co., working with the founder and learning what actually converts. From there I joined Pelsbarn, moving from Senior Video Editor into Creative Strategy and then Head of Marketing.</p>
-        <p>Now I run First Strike and lead creative for brands like KatKin. I'm based in the UK, and I love dogs, which helps when most of my work is for pet brands.</p>
-        <p class="kicker">I think like an operator. If the creative doesn't move the numbers, it isn't working.</p>
-      </div>
     </div>
   </section>
 
