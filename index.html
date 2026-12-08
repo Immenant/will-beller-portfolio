@@ -486,6 +486,66 @@
 
     .why strong { color: var(--text); font-weight: 600; }
 
+    /* ── Script case studies ── */
+    .script-grid {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .script-card {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding: 28px 26px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .script-card h3 {
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
+    .script-card .hook {
+      font-size: 0.95rem;
+      color: var(--text);
+      border-left: 2px solid var(--accent);
+      padding-left: 14px;
+      font-style: italic;
+    }
+
+    .script-card .why { grid-column: auto; padding-top: 0; border-top: 0; font-size: 0.88rem; }
+
+    .script-card details {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      margin-top: auto;
+    }
+
+    .script-card summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .script-card summary:hover { color: var(--accent); }
+
+    .script-card .script {
+      margin-top: 14px;
+      font-size: 0.86rem;
+      color: #b0b0b0;
+      line-height: 1.7;
+      white-space: pre-line;
+    }
+
+    @media (max-width: 960px) {
+      .script-grid { grid-template-columns: 1fr; max-width: 620px; }
+    }
+
     .numbers-note {
       margin-top: 32px;
       font-size: 0.88rem;
@@ -808,6 +868,102 @@
         </article>
       </div>
       <p class="numbers-note">Where a client's figures are confidential, they're shown as bands or against the account average. Happy to walk through any of them on a call.</p>
+    </div>
+  </section>
+
+  <!-- Script case studies: my own Pelsbarn scripts with their results -->
+  <section id="scripts">
+    <div class="wrap">
+      <p class="eyebrow">Script case studies</p>
+      <h2 class="big">Three angles, three scripts, the results behind them.</h2>
+      <div class="script-grid">
+
+        <article class="script-card">
+          <div class="kpi">
+            <span class="brand">Pelsbarn &middot; Black Friday 2026</span>
+            <h3>"Why is this all over my FYP?"</h3>
+          </div>
+          <p class="hook">"Why is everyone grabbing one of these this Black Friday?"</p>
+          <div class="kpi">
+            <dl>
+              <dt>Angle</dt><dd>Social proof / curiosity</dd>
+              <dt>Format</dt><dd>UGC, reasons-why</dd>
+              <dt>ROAS</dt><dd class="big-num">2.65x</dd>
+              <dt>Hook rate</dt><dd>50%</dd>
+              <dt>CTR</dt><dd>4.2%</dd>
+              <dt>My role</dt><dd>Creative Strategist (script &amp; brief)</dd>
+            </dl>
+          </div>
+          <p class="why"><strong>Why it worked:</strong> The hook borrows the feeling of a product going viral. Each "maybe it's because..." beat lands one benefit (softness, easy setup, premium look, safety, calm), so the script stacks five reasons to buy without ever feeling like a feature list, then closes on the gifting moment.</p>
+          <details>
+            <summary>Read the script</summary>
+            <p class="script">Why is everyone grabbing one of these this Black Friday?
+Maybe it's because they are literally super soft. This ultra soft vegan faux fur is soft to the touch and my dog loves it.
+Plus, I was actually shocked how easy it was to set up. I literally just laid it over my back seat and two minutes into the drive, she was curled up sleeping on it.
+Or it could be because they look so expensive. The premium design covers the whole back seat. It actually looks so good in your car, which is wild because right now it's up to 50% off for Black Friday.
+But honestly, I think it's because they actually make car rides safer. It wraps right around the back seat so she's not sliding around anymore. And the anti-anxiety design means no more whining or pacing.
+But the real reason they're everywhere? Dogs are obsessed with them. Mine runs straight to the car now.
+No wonder everyone's obsessed with Pelsbarn. And this Black Friday, it's up to 50% off. So I grabbed a second one, wrapped up under the tree for my sister's dog.</p>
+          </details>
+        </article>
+
+        <article class="script-card">
+          <div class="kpi">
+            <span class="brand">Pelsbarn &middot; Halloween 2026</span>
+            <h3>"We bought too many"</h3>
+          </div>
+          <p class="hook">"Our warehouse is full, so we're running a secret Halloween sale."</p>
+          <div class="kpi">
+            <dl>
+              <dt>Angle</dt><dd>Offer story / overstock</dd>
+              <dt>Format</dt><dd>Brand VO, BOGO</dd>
+              <dt>ROAS</dt><dd class="big-num">2.62x</dd>
+              <dt>Hook rate</dt><dd>34%</dd>
+              <dt>CTR</dt><dd>3.2%</dd>
+              <dt>My role</dt><dd>Creative Strategist (script &amp; brief)</dd>
+            </dl>
+          </div>
+          <p class="why"><strong>Why it worked:</strong> A buy-one-get-one is easy to ignore. Giving it a believable reason (we overstocked and need the space) makes the deal feel real and urgent. The script then gives the buyer a use for the second bed, so "free" turns into "useful".</p>
+          <details>
+            <summary>Read the script</summary>
+            <p class="script">Our warehouse is full, so we're running a secret Halloween sale. Buy one car bed, get one free.
+We overstocked on our luxurious car bed, and honestly, we need the space back. So for Halloween, every luxurious car bed is buy one, get one free.
+That's the full rabbit fur cover. Four times more filling than a standard car bed, and a soft, safe spot your dog can actually settle into on every drive.
+One for your car, one for whoever else drives your dog around. Or keep one spare. It's free.
+Buy one, get one free on every luxurious car bed, only while this stock lasts.</p>
+          </details>
+        </article>
+
+        <article class="script-card">
+          <div class="kpi">
+            <span class="brand">Pelsbarn &middot; Orthopedic bed</span>
+            <h3>"Meet the orthopedic bed"</h3>
+          </div>
+          <p class="hook">"Meet the luxurious orthopedic Pelsbarn bed, crafted with real orthopedic memory foam."</p>
+          <div class="kpi">
+            <dl>
+              <dt>Angle</dt><dd>Health benefit / senior dogs</dd>
+              <dt>Format</dt><dd>Product showcase, VO</dd>
+              <dt>ROAS</dt><dd class="big-num">2.14x</dd>
+              <dt>Hook rate</dt><dd>28%</dd>
+              <dt>CTR</dt><dd>3.0%</dd>
+              <dt>My role</dt><dd>Creative Strategist (script &amp; brief)</dd>
+            </dl>
+          </div>
+          <p class="why"><strong>Why it worked:</strong> Health-led creative for a specific owner: someone with an ageing dog. It leads with the mechanism (memory foam, joint support), translates it into an outcome the owner cares about (deep, restorative sleep), and adds a giving-back reason to choose this brand over a cheaper bed.</p>
+          <details>
+            <summary>Read the script</summary>
+            <p class="script">Meet the luxurious orthopedic Pelsbarn bed, crafted with real orthopedic memory foam to give your dog the joint support they deserve.
+It's soft, cozy, and designed for deep, restorative sleep, especially for senior dogs who need a little extra care.
+The plush vegan faux fur cover feels warm and soothing, giving them a safe, comforting place to rest without sinking or straining their joints.
+Its elegant design blends beautifully into your home, and the washable cover makes keeping it fresh effortless.
+And because every purchase supports animal shelters, you're not just giving your dog comfort, you're helping another dog find theirs too.
+Don't wait to give your dog the support they need as they get older. Choose the luxurious orthopedic Pelsbarn bed today.</p>
+          </details>
+        </article>
+
+      </div>
+      <p class="numbers-note">Results are Meta figures for 2026 to date. Hook rate is thumbstop rate (3-second views over impressions).</p>
     </div>
   </section>
 
