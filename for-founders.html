@@ -350,6 +350,82 @@
     .services-cta .services-note { margin: 0; }
 
 
+    /* Case studies */
+    .case + .case { margin-top: 88px; padding-top: 72px; border-top: 1px solid var(--border); }
+    .case:first-of-type { margin-top: 56px; }
+    .case-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .case-num { color: var(--accent); margin-right: 8px; }
+    .case-title {
+      margin-top: 10px;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      max-width: 760px;
+    }
+    .case .cs { margin-top: 36px; }
+
+    /* Script cards */
+    .script-grid {
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .script-card {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding: 28px 26px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .script-card h4 { font-size: 1.2rem; letter-spacing: -0.02em; line-height: 1.3; }
+    .script-card .brand {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .script-card .hook {
+      font-size: 0.95rem;
+      border-left: 2px solid var(--accent);
+      padding-left: 14px;
+      font-style: italic;
+    }
+    .script-card dl { display: grid; grid-template-columns: auto 1fr; gap: 7px 12px; font-size: 0.8rem; }
+    .script-card dt {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-top: 2px;
+    }
+    .script-card dd { font-family: var(--mono); }
+    .script-card dd.big-num { color: var(--accent); font-weight: 600; }
+    .script-card .why { font-size: 0.88rem; color: #b0b0b0; }
+    .script-card .why strong { color: var(--text); font-weight: 600; }
+    .script-card details { border-top: 1px solid var(--border); padding-top: 14px; margin-top: auto; }
+    .script-card summary { cursor: pointer; font-weight: 600; font-size: 0.9rem; }
+    .script-card summary:hover { color: var(--accent); }
+    .script-card .script { margin-top: 14px; font-size: 0.86rem; color: #b0b0b0; line-height: 1.7; white-space: pre-line; }
+    .numbers-note { margin-top: 28px; font-size: 0.88rem; color: var(--muted); max-width: 640px; }
+
+    @media (max-width: 960px) {
+      .script-grid { grid-template-columns: 1fr; max-width: 620px; }
+    }
+
     .cta-note { margin-top: 16px; font-size: 0.88rem; color: var(--muted); }
 
     /* Case study */
@@ -362,7 +438,7 @@
     }
     .cs-context { font-size: 1.1rem; color: #c0c0c0; line-height: 1.65; max-width: 640px; }
     .cs-step { margin-top: 28px; padding-left: 18px; border-left: 2px solid var(--accent); max-width: 640px; }
-    .cs-step h3 {
+    .cs-step h4 {
       font-family: var(--mono);
       font-size: 0.72rem;
       font-weight: 500;
@@ -528,11 +604,15 @@
     </div>
   </section>
 
-  <!-- Case study -->
-  <section id="case-study">
+  <!-- Case studies: my top work -->
+  <section id="case-studies">
     <div class="wrap">
-      <p class="eyebrow">Case study</p>
-      <h2 class="big">Pelsbarn: finding the launch ad for a new collection.</h2>
+      <p class="eyebrow">Case studies</p>
+      <h2 class="big">My top work, and why it worked.</h2>
+
+      <article class="case">
+        <p class="case-label"><span class="case-num">01</span> Pelsbarn &middot; Launch ad</p>
+        <h3 class="case-title">Finding the launch ad for a new collection.</h3>
       <div class="cs">
         <div class="cs-video">
           <div class="phone"><button type="button" class="lite" data-yt="Gwr0U9_YABk" aria-label="Play the Pelsbarn launch ad"><img src="https://i.ytimg.com/vi/Gwr0U9_YABk/hqdefault.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button></div>
@@ -540,17 +620,17 @@
         <div class="cs-body">
           <p class="cs-context">US premium dog bed brand. I joined as Senior Video Editor and grew into Creative Strategy, then Head of Marketing, while the brand scaled to multi-million revenue.</p>
           <div class="cs-step">
-            <h3>The problem</h3>
+            <h4>The problem</h4>
             <p>Pelsbarn was launching a new collection with no creative that could work across the full funnel. All it had were a couple of simple bottom-of-funnel product showcases. Nothing showed how the product worked or the results it delivered.</p>
           </div>
           <div class="cs-step">
-            <h3>What I did</h3>
+            <h4>What I did</h4>
             <p>I strategised and edited this one myself, start to finish. I took a format I'd seen winning for other brands, a testimonial-style breakdown told through another dog parent, and tied it to a problem every owner recognises: panting.</p>
             <p>In hot weather, especially in southern states like Florida, a panting dog is a sound owners know instantly. It comes with guilt, because they can't do much about it. The ad answers that, and speaks to how owners see their dogs: as their babies. So it leans on natural materials and no toxic gels, nothing an owner would worry about having next to their dog. Then it shows the rest of the collection and a design that looks good at home.</p>
             <p>Above all, it shows the dog choosing the bed. Not something bought for the human, but something the dog actually enjoys.</p>
           </div>
           <div class="cs-step">
-            <h3>The result</h3>
+            <h4>The result</h4>
             <p>My first winner at this scale. It's spent over $900k at 3x ROAS across more than three years, and gets relaunched every season the collection comes back.</p>
             <p>It became the benchmark for every new ad in the collection, and set the brand's guideline for testimonial and narrative-style content.</p>
           </div>
@@ -559,9 +639,104 @@
             <div><dt>Spend</dt><dd>$900k+</dd></div>
             <div><dt>Ran for</dt><dd>3+ years</dd></div>
           </dl>
-          <p class="proof-more"><a href="work.html">See all the work &rarr;</a></p>
         </div>
       </div>
+      </article>
+
+      <article class="case">
+        <p class="case-label">Pelsbarn &middot; Scripts</p>
+        <h3 class="case-title">Three angles, three scripts, the results behind them.</h3>
+        <div class="script-grid">
+
+        <article class="script-card">
+          <div class="kpi">
+            <span class="brand"><span class="case-num">02</span> Pelsbarn &middot; Black Friday 2026</span>
+            <h4>"Why is this all over my FYP?"</h4>
+          </div>
+          <p class="hook">"Why is everyone grabbing one of these this Black Friday?"</p>
+          <div class="kpi">
+            <dl>
+              <dt>Angle</dt><dd>Social proof / curiosity</dd>
+              <dt>Format</dt><dd>UGC, reasons-why</dd>
+              <dt>ROAS</dt><dd class="big-num">2.65x</dd>
+              <dt>Hook rate</dt><dd>50%</dd>
+              <dt>CTR</dt><dd>4.2%</dd>
+              <dt>My role</dt><dd>Creative Strategist (script &amp; brief)</dd>
+            </dl>
+          </div>
+          <p class="why"><strong>Why it worked:</strong> The hook borrows the feeling of a product going viral. Each "maybe it's because..." beat lands one benefit (softness, easy setup, premium look, safety, calm), so the script stacks five reasons to buy without ever feeling like a feature list, then closes on the gifting moment.</p>
+          <details>
+            <summary>Read the script</summary>
+            <p class="script">Why is everyone grabbing one of these this Black Friday?
+Maybe it's because they are literally super soft. This ultra soft vegan faux fur is soft to the touch and my dog loves it.
+Plus, I was actually shocked how easy it was to set up. I literally just laid it over my back seat and two minutes into the drive, she was curled up sleeping on it.
+Or it could be because they look so expensive. The premium design covers the whole back seat. It actually looks so good in your car, which is wild because right now it's up to 50% off for Black Friday.
+But honestly, I think it's because they actually make car rides safer. It wraps right around the back seat so she's not sliding around anymore. And the anti-anxiety design means no more whining or pacing.
+But the real reason they're everywhere? Dogs are obsessed with them. Mine runs straight to the car now.
+No wonder everyone's obsessed with Pelsbarn. And this Black Friday, it's up to 50% off. So I grabbed a second one, wrapped up under the tree for my sister's dog.</p>
+          </details>
+        </article>
+
+        <article class="script-card">
+          <div class="kpi">
+            <span class="brand"><span class="case-num">03</span> Pelsbarn &middot; Halloween 2026</span>
+            <h4>"We bought too many"</h4>
+          </div>
+          <p class="hook">"Our warehouse is full, so we're running a secret Halloween sale."</p>
+          <div class="kpi">
+            <dl>
+              <dt>Angle</dt><dd>Offer story / overstock</dd>
+              <dt>Format</dt><dd>Brand VO, BOGO</dd>
+              <dt>ROAS</dt><dd class="big-num">2.62x</dd>
+              <dt>Hook rate</dt><dd>34%</dd>
+              <dt>CTR</dt><dd>3.2%</dd>
+              <dt>My role</dt><dd>Creative Strategist (script &amp; brief)</dd>
+            </dl>
+          </div>
+          <p class="why"><strong>Why it worked:</strong> A buy-one-get-one is easy to ignore. Giving it a believable reason (we overstocked and need the space) makes the deal feel real and urgent. The script then gives the buyer a use for the second bed, so "free" turns into "useful".</p>
+          <details>
+            <summary>Read the script</summary>
+            <p class="script">Our warehouse is full, so we're running a secret Halloween sale. Buy one car bed, get one free.
+We overstocked on our luxurious car bed, and honestly, we need the space back. So for Halloween, every luxurious car bed is buy one, get one free.
+That's the full rabbit fur cover. Four times more filling than a standard car bed, and a soft, safe spot your dog can actually settle into on every drive.
+One for your car, one for whoever else drives your dog around. Or keep one spare. It's free.
+Buy one, get one free on every luxurious car bed, only while this stock lasts.</p>
+          </details>
+        </article>
+
+        <article class="script-card">
+          <div class="kpi">
+            <span class="brand"><span class="case-num">04</span> Pelsbarn &middot; Orthopedic bed</span>
+            <h4>"Meet the orthopedic bed"</h4>
+          </div>
+          <p class="hook">"Meet the luxurious orthopedic Pelsbarn bed, crafted with real orthopedic memory foam."</p>
+          <div class="kpi">
+            <dl>
+              <dt>Angle</dt><dd>Health benefit / senior dogs</dd>
+              <dt>Format</dt><dd>Product showcase, VO</dd>
+              <dt>ROAS</dt><dd class="big-num">2.14x</dd>
+              <dt>Hook rate</dt><dd>28%</dd>
+              <dt>CTR</dt><dd>3.0%</dd>
+              <dt>My role</dt><dd>Creative Strategist (script &amp; brief)</dd>
+            </dl>
+          </div>
+          <p class="why"><strong>Why it worked:</strong> Health-led creative for a specific owner: someone with an ageing dog. It leads with the mechanism (memory foam, joint support), translates it into an outcome the owner cares about (deep, restorative sleep), and adds a giving-back reason to choose this brand over a cheaper bed.</p>
+          <details>
+            <summary>Read the script</summary>
+            <p class="script">Meet the luxurious orthopedic Pelsbarn bed, crafted with real orthopedic memory foam to give your dog the joint support they deserve.
+It's soft, cozy, and designed for deep, restorative sleep, especially for senior dogs who need a little extra care.
+The plush vegan faux fur cover feels warm and soothing, giving them a safe, comforting place to rest without sinking or straining their joints.
+Its elegant design blends beautifully into your home, and the washable cover makes keeping it fresh effortless.
+And because every purchase supports animal shelters, you're not just giving your dog comfort, you're helping another dog find theirs too.
+Don't wait to give your dog the support they need as they get older. Choose the luxurious orthopedic Pelsbarn bed today.</p>
+          </details>
+        </article>
+
+        </div>
+        <p class="numbers-note">Results are Meta figures for 2026 to date. Hook rate is thumbstop rate (3-second views over impressions).</p>
+      </article>
+
+      <p class="proof-more"><a href="work.html">See all the work &rarr;</a></p>
     </div>
   </section>
 
